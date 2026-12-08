@@ -669,8 +669,9 @@
               <label>Preferred date<input name="date" type="date" /></label>
             </div>
             <label class="check"><input name="receipt" type="checkbox" /> I’d like a donation receipt</label>
+            <input name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" />
             <button class="button" type="submit">Send donation offer</button>
-            <p class="form-note" id="donate-note" aria-live="polite">This opens your email app with your details filled in. You can also email <a href="mailto:info@safehavensupportservicesltd.com">info@safehavensupportservicesltd.com</a>.</p>
+            <p class="form-note" id="donate-note" aria-live="polite">We’ll reply by email to arrange your donation. You can also email <a href="mailto:info@safehavensupportservicesltd.com">info@safehavensupportservicesltd.com</a>.</p>
           </form>
         </div>
       </div>
@@ -720,19 +721,29 @@
           note.textContent = 'Please add your name, email and what you would like to donate.';
           return;
         }
-        var body = [
-          'Name: ' + f.name.value,
-          'Organization: ' + (f.org.value || '-'),
-          'Email: ' + f.email.value,
-          'Phone: ' + (f.phone.value || '-'),
-          'Donation: ' + f.items.value,
-          'Drop-off or pickup: ' + f.method.value,
-          'Preferred date: ' + (f.date.value || '-'),
-          'Receipt requested: ' + (f.receipt.checked ? 'Yes' : 'No')
-        ].join('\n');
-        window.location.href = 'mailto:info@safehavensupportservicesltd.com?subject=' +
-          encodeURIComponent('Donation offer from ' + f.name.value) + '&body=' + encodeURIComponent(body);
-        note.textContent = 'Your email app should open now. Press send and we will reply to arrange your donation. Thank you!';
+        var data = {
+          name: f.name.value.trim(), org: f.org.value.trim(), email: f.email.value.trim(), phone: f.phone.value.trim(),
+          items: f.items.value.trim(), method: f.method.value, date: f.date.value, receipt: f.receipt.checked, website: f.website.value
+        };
+        var btn = form.querySelector('button[type=submit]');
+        var openEmail = function () {
+          var body = [
+            'Name: ' + data.name, 'Organization: ' + (data.org || '-'), 'Email: ' + data.email, 'Phone: ' + (data.phone || '-'),
+            'Donation: ' + data.items, 'Drop-off or pickup: ' + data.method, 'Preferred date: ' + (data.date || '-'),
+            'Receipt requested: ' + (data.receipt ? 'Yes' : 'No')
+          ].join('\n');
+          window.location.href = 'mailto:info@safehavensupportservicesltd.com?subject=' +
+            encodeURIComponent('Donation offer from ' + data.name) + '&body=' + encodeURIComponent(body);
+          note.textContent = 'We could not send the form, so your email app should open with your details filled in. Press send and we will reply. Thank you!';
+        };
+        btn.disabled = true; note.textContent = 'Sending…';
+        fetch('https://crm.safehavensoberliving.org/api/donation', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data)
+        }).then(function (r) {
+          if (!r.ok) throw new Error('failed');
+          form.reset();
+          note.textContent = 'Thank you! We received your donation offer and will email you soon to arrange a drop-off or pickup.';
+        }).catch(openEmail).then(function () { btn.disabled = false; });
       });
     })();
   </script>
