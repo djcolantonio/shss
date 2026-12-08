@@ -366,7 +366,9 @@
     }
     .contact-copy h2 { margin-bottom: 15px; }
     .contact-copy p { margin-bottom: 0; color: var(--muted); }
-    .contact-list { display: grid; align-content: center; }
+    .contact-list { display: grid; align-content: start; margin-top: 26px; }
+    .contact-form { align-self: start; }
+    .way-link { display: inline-block; margin-top: 8px; font-weight: 750; color: var(--ink); }
     .contact-item {
       display: grid;
       grid-template-columns: 92px 1fr;
@@ -397,7 +399,9 @@
 
     @media (max-width: 860px) {
       .wrap { width: min(100% - 34px, 700px); }
-      .nav-links a:not(.contact-link):not(.donate-link) { display: none; }
+      .nav .wrap { justify-content: flex-start; }
+      .nav-links { gap: 16px; overflow-x: auto; flex-wrap: nowrap; padding-bottom: 4px; -webkit-overflow-scrolling: touch; }
+      .nav-links a { white-space: nowrap; }
       .hero { min-height: auto; }
       .hero-grid { grid-template-columns: 1fr; gap: 54px; padding-top: 128px; }
       h1 { max-width: 700px; }
@@ -497,7 +501,7 @@
           <h1 id="hero-title">Safe Haven Support Services Limited</h1>
           <p class="mission">Reduce food insecurity and provide financial literacy programs for sober-living homes and homeless shelters on Long Island, New York.</p>
           <div class="button-row">
-            <a class="button" href="mailto:info@safehavensupportservicesltd.com?subject=Safe%20Haven%20Support%20Services%20Inquiry">
+            <a class="button" href="#contact">
               Contact us
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
@@ -597,20 +601,20 @@
         <div class="ways">
           <article class="way">
             <h3>Partner</h3>
-            <p>Work with us to connect Long Island homes and shelters with food resources or educational programming.</p>
+            <p>Work with us to connect Long Island homes and shelters with food resources or educational programming. <a class="way-link" href="#contact" data-topic="Partner">Get in touch →</a></p>
           </article>
           <article class="way">
             <h3>Donate food</h3>
-            <p>Help stock sober-living houses and homeless shelters with practical food donations.</p>
+            <p>Help stock sober-living houses and homeless shelters with practical food donations. <a class="way-link" href="#donate">Offer a donation →</a></p>
           </article>
           <article class="way">
             <h3>Support a workshop</h3>
-            <p>Help make budgeting, saving, and financial skills programs accessible to more residents.</p>
+            <p>Help make budgeting, saving, and financial skills programs accessible to more residents. <a class="way-link" href="#contact" data-topic="Support a workshop">Get in touch →</a></p>
           </article>
         </div>
 
         <div class="involve-cta">
-          <a class="button" href="mailto:info@safehavensupportservicesltd.com?subject=Get%20Involved%20with%20Safe%20Haven%20Support%20Services">Start a conversation</a>
+          <a class="button" href="#contact" data-topic="Partner">Start a conversation</a>
         </div>
       </div>
     </section>
@@ -671,7 +675,7 @@
             <label class="check"><input name="receipt" type="checkbox" /> I’d like a donation receipt</label>
             <input name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" />
             <button class="button" type="submit">Send donation offer</button>
-            <p class="form-note" id="donate-note" aria-live="polite">We’ll reply by email to arrange your donation. You can also email <a href="mailto:info@safehavensupportservicesltd.com">info@safehavensupportservicesltd.com</a>.</p>
+            <p class="form-note" id="donate-note" aria-live="polite">We’ll reply by email to arrange a drop-off or pickup.</p>
           </form>
         </div>
       </div>
@@ -683,17 +687,41 @@
           <p class="section-label">Contact</p>
           <h2 id="contact-title">Let’s help where it matters.</h2>
           <p>Get in touch to discuss a partnership, a food donation, or support for a financial literacy workshop.</p>
+          <dl class="contact-list">
+            <div class="contact-item">
+              <dt>Email</dt>
+              <dd><a href="mailto:info@safehavensupportservicesltd.com">info@safehavensupportservicesltd.com</a></dd>
+            </div>
+            <div class="contact-item">
+              <dt>Location</dt>
+              <dd>Roosevelt, NY</dd>
+            </div>
+          </dl>
         </div>
-        <dl class="contact-list">
-          <div class="contact-item">
-            <dt>Email</dt>
-            <dd><a href="mailto:info@safehavensupportservicesltd.com">info@safehavensupportservicesltd.com</a></dd>
+        <form class="donate-form contact-form" id="contact-form" novalidate>
+          <h3>Send us a message</h3>
+          <div class="form-row">
+            <label>Your name<input name="name" required autocomplete="name" /></label>
+            <label>Business or organization (optional)<input name="org" autocomplete="organization" /></label>
           </div>
-          <div class="contact-item">
-            <dt>Location</dt>
-            <dd>Roosevelt, NY</dd>
+          <div class="form-row">
+            <label>Email<input name="email" type="email" required autocomplete="email" /></label>
+            <label>Phone (optional)<input name="phone" type="tel" autocomplete="tel" /></label>
           </div>
-        </dl>
+          <label>What is this about?
+            <select name="topic">
+              <option>General question</option>
+              <option>Partner</option>
+              <option>Donate food</option>
+              <option>Support a workshop</option>
+              <option>Volunteer</option>
+            </select>
+          </label>
+          <label>Message<textarea name="message" rows="5" required></textarea></label>
+          <input name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" />
+          <button class="button" type="submit">Send message</button>
+          <p class="form-note" id="contact-note" aria-live="polite">We usually reply within one business day.</p>
+        </form>
       </div>
     </section>
   </main>
@@ -713,6 +741,20 @@
       var url = (box.getAttribute('data-url') || '').trim();
       if (url) { document.getElementById('give-online-btn').href = url; box.hidden = false; }
 
+      var API = 'https://crm.safehavensoberliving.org/api/donation';
+      function send(form, note, data, okText) {
+        var btn = form.querySelector('button[type=submit]');
+        btn.disabled = true; note.textContent = 'Sending…';
+        fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+          .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw new Error(j.error || 'failed'); }); })
+          .then(function () { form.reset(); note.textContent = okText; })
+          .catch(function (err) {
+            note.innerHTML = 'Sorry, that didn’t go through' + (err && err.message && err.message !== 'failed' && err.message !== 'Failed to fetch' ? ': ' + err.message.replace(/</g, '&lt;') : '') +
+              '. Please try again, or email <a href="mailto:info@safehavensupportservicesltd.com">info@safehavensupportservicesltd.com</a>.';
+          })
+          .then(function () { btn.disabled = false; });
+      }
+
       var form = document.getElementById('donate-form');
       form.addEventListener('submit', function (e) {
         e.preventDefault();
@@ -721,29 +763,29 @@
           note.textContent = 'Please add your name, email and what you would like to donate.';
           return;
         }
-        var data = {
+        send(form, note, {
           name: f.name.value.trim(), org: f.org.value.trim(), email: f.email.value.trim(), phone: f.phone.value.trim(),
           items: f.items.value.trim(), method: f.method.value, date: f.date.value, receipt: f.receipt.checked, website: f.website.value
-        };
-        var btn = form.querySelector('button[type=submit]');
-        var openEmail = function () {
-          var body = [
-            'Name: ' + data.name, 'Organization: ' + (data.org || '-'), 'Email: ' + data.email, 'Phone: ' + (data.phone || '-'),
-            'Donation: ' + data.items, 'Drop-off or pickup: ' + data.method, 'Preferred date: ' + (data.date || '-'),
-            'Receipt requested: ' + (data.receipt ? 'Yes' : 'No')
-          ].join('\n');
-          window.location.href = 'mailto:info@safehavensupportservicesltd.com?subject=' +
-            encodeURIComponent('Donation offer from ' + data.name) + '&body=' + encodeURIComponent(body);
-          note.textContent = 'We could not send the form, so your email app should open with your details filled in. Press send and we will reply. Thank you!';
-        };
-        btn.disabled = true; note.textContent = 'Sending…';
-        fetch('https://crm.safehavensoberliving.org/api/donation', {
-          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data)
-        }).then(function (r) {
-          if (!r.ok) throw new Error('failed');
-          form.reset();
-          note.textContent = 'Thank you! We received your donation offer and will email you soon to arrange a drop-off or pickup.';
-        }).catch(openEmail).then(function () { btn.disabled = false; });
+        }, 'Thank you! We received your donation offer and will email you soon to arrange a drop-off or pickup.');
+      });
+
+      var cform = document.getElementById('contact-form');
+      cform.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var f = cform.elements, note = document.getElementById('contact-note');
+        if (!f.name.value.trim() || !f.email.value.trim() || !f.message.value.trim()) {
+          note.textContent = 'Please add your name, email and a message.';
+          return;
+        }
+        send(cform, note, {
+          kind: 'message', name: f.name.value.trim(), org: f.org.value.trim(), email: f.email.value.trim(), phone: f.phone.value.trim(),
+          topic: f.topic.value, message: f.message.value.trim(), website: f.website.value
+        }, 'Thank you! Your message was sent. We’ll get back to you soon.');
+      });
+
+      // "Get in touch" links pick the right topic in the contact form.
+      document.querySelectorAll('a[data-topic]').forEach(function (a) {
+        a.addEventListener('click', function () { cform.elements.topic.value = a.getAttribute('data-topic'); });
       });
     })();
   </script>
